@@ -23,6 +23,9 @@ type Automation struct {
 	Loops      int       `json:"loops"`
 	LastResult string    `json:"lastResult"`
 	UpdatedAt  time.Time `json:"updatedAt"`
+	// PendingFeedback counts the unresolved threads and top-level comments awaiting an answer,
+	// as of rote-review's last tend pass.
+	PendingFeedback int `json:"pendingFeedback"`
 }
 
 // Automations reads the automation.json rote-review writes next to its verdicts.

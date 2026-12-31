@@ -49,6 +49,9 @@ hidden except in Mine.
   Yellow = still pending; ~~struck~~ = fulfilled by someone's review or removed.
 - **Me** `new`, `re-req` (asked again after your review), `reviewed`,
   `+commits` (reviewed, but the head moved since), or `seen` (dismissed locally).
+- **Fb** on your open PRs, how many review threads and top-level comments still await an
+  answer (unresolved, with someone else speaking last), as rote-review's background `tend`
+  last counted them, so it lags by up to a tend pass. Blank when there are none.
 - **Review** shows the [rote-review](../rote-review) bucket for the PR's current head,
   as a colored badge: `rote` (green, auto-approvable), `light` (yellow), `normal`
   (orange), or `deep` (red). `rote·held` (orange `·held`) means rote, but approval
