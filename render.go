@@ -109,6 +109,18 @@ func (model Model) renderMeColumn(row QueueRow) segment {
 	return renderMyStatus(row)
 }
 
+// renderPendingFeedback shows how many review threads and comments on your open PR still await
+// an answer, as rote-review's tend last counted them; blank for other PRs and for none.
+func (model Model) renderPendingFeedback(row QueueRow) segment {
+	if row.MyStatus != MyStatusAuthor || !row.PullRequest.isOpen() {
+		return segment{"", styleDim}
+	}
+	if pending := model.automations.Lookup(row.PullRequest.Number).PendingFeedback; pending > 0 {
+		return segment{fmt.Sprintf("%3d", pending), stylePending}
+	}
+	return segment{"", styleDim}
+}
+
 func renderMyStatus(row QueueRow) segment {
 	switch {
 	case row.MyStatus == MyStatusAuthor:
@@ -130,7 +142,7 @@ type column struct {
 }
 
 func (model Model) columns() []column {
-	columns := []column{{"", 1}, {"PR", 6}, {"Age", 4}, {"Author", 16}, {"State", 8}, {"+", 6}, {"-", 5}, {"For", 26}, {"Me", 8}, {"Review", 9}, {"Notes", 9}}
+	columns := []column{{"", 1}, {"PR", 6}, {"Age", 4}, {"Author", 16}, {"State", 8}, {"+", 6}, {"-", 5}, {"For", 26}, {"Me", 8}, {"Fb", 3}, {"Review", 9}, {"Notes", 9}}
 	used := 0
 	for _, entry := range columns {
 		used += entry.width + 1
@@ -167,6 +179,7 @@ func (model Model) renderRow(row QueueRow, selected bool) string {
 		{{fmt.Sprintf("%5d", pullRequest.Deletions), styleBad}},
 		renderTargets(row),
 		{model.renderMeColumn(row)},
+		{model.renderPendingFeedback(row)},
 		renderReview(pullRequest, model.verdicts, model.screening, model.tending),
 		renderNotes(pullRequest),
 		{{pullRequest.Title, titleStyle}},
